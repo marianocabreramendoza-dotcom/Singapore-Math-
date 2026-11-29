@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador y Práctica de Ejercicios</title>
+  <style>
+    /* CÓDIGO CSS: Diseño visual de la página */
+    body {
+      font-family: Georgia, serif;
+      background-color: #f9f9f9;
+      color: #111;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      border-bottom: 1px solid #333;
+      padding-bottom: 6px;
+    }
+    .caja {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+    input, button {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 8px 12px;
+      margin-top: 8px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #111;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    button:hover {
+      background-color: #333;
+    }
+    .ejercicio {
+      border-top: 1px solid #eee;
+      padding-top: 15px;
+      margin-top: 15px;
+    }
+    .resultado {
+      font-weight: bold;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CÓDIGO HTML: Estructura y contenido -->
+  <h1>Creador de Ejercicios</h1>
+
+  <div class="caja">
+    <h2>1. Agregar un nuevo ejercicio</h2>
+    <label>Enunciado o pregunta:</label>
+    <input type="text" id="enunciado" placeholder="Ej: Resuelve: 3x + 5 = 20">
+    
+    <label>Respuesta correcta:</label>
+    <input type="text" id="respuestaCorrecta" placeholder="Ej: 5">
+    
+    <button onclick="agregarEjercicio()">Agregar ejercicio a la lista</button>
+  </div>
+
+  <div class="caja">
+    <h2>2. Lista de ejercicios</h2>
+    <div id="listaEjercicios"></div>
+  </div>
+
+  <script>
+    // CÓDIGO JAVASCRIPT: Lógica interactiva
+    function agregarEjercicio() {
+      const enunciado = document.getElementById("enunciado").value.trim();
+      const correcta = document.getElementById("respuestaCorrecta").value.trim();
+
+      if (!enunciado || !correcta) {
+        alert("Por favor completa tanto el enunciado como la respuesta.");
+        return;
+      }
+
+      const contenedor = document.getElementById("listaEjercicios");
+      const bloque = document.createElement("div");
+      bloque.className = "ejercicio";
+
+      bloque.innerHTML = `
+        <p><strong>Ejercicio:</strong> ${enunciado}</p>
+        <input type="text" placeholder="Escribe tu respuesta aquí...">
+        <button onclick="verificar(this, '${correcta.replace(/'/g, "\\'")}')">Comprobar</button>
+        <div class="resultado"></div>
+      `;
+
+      contenedor.appendChild(bloque);
+
+      // Limpiar campos
+      document.getElementById("enunciado").value = "";
+      document.getElementById("respuestaCorrecta").value = "";
+    }
+
+    function verificar(boton, respuestaCorrecta) {
+      const bloque = boton.parentElement;
+      const respuestaUsuario = bloque.querySelector("input").value.trim();
+      const mensaje = bloque.querySelector(".resultado");
+
+      if (respuestaUsuario.toLowerCase() === respuestaCorrecta.toLowerCase()) {
+        mensaje.textContent = "Correcto.";
+      } else {
+        mensaje.textContent = "Incorrecto. Intenta nuevamente.";
+      }
+    }
+  </script>
+
+</body>
+</html>
