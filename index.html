@@ -28,6 +28,10 @@
       line-height: 1.5;
     }
 
+    body.course-open {
+      overflow: hidden;
+    }
+
     header {
       background: var(--color-principal);
       color: white;
@@ -208,7 +212,30 @@
     }
 
     .course[open] > summary::after {
-      content: "−";
+      content: "";
+    }
+
+    .course[open] {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 0;
+      background: var(--paper);
+    }
+
+    .course-back {
+      display: none;
+      align-self: flex-start;
+      margin: 14px 20px 0;
+    }
+
+    .course[open] > .course-back {
+      display: block;
     }
 
     .course-count {
@@ -274,6 +301,14 @@
       .course-count {
         font-size: 0.72rem;
       }
+
+      .course[open] > summary {
+        padding: 14px 16px;
+      }
+
+      .course[open] > .course-back {
+        margin: 12px 16px 0;
+      }
     }
   </style>
 </head>
@@ -291,6 +326,7 @@
       <div class="course-list">
         <details class="course">
           <summary><span class="course-name">Year 1</span><span class="course-count">15 chapters</span></summary>
+          <button type="button" class="course-back">← All courses</button>
           <ol>
             <li>Primes, Highest Common Factor and Lowest Common Multiple</li>
             <li>Integers, Rational Numbers and Real Numbers</li>
@@ -312,6 +348,7 @@
 
         <details class="course">
           <summary><span class="course-name">Year 2</span><span class="course-count">17 chapters</span></summary>
+          <button type="button" class="course-back">← All courses</button>
           <ol>
             <li>Direct and Inverse Proportions</li>
             <li>Linear Graphs and Simultaneous Linear Equations</li>
@@ -335,6 +372,7 @@
 
         <details class="course">
           <summary><span class="course-name">Year 3</span><span class="course-count">11 chapters</span></summary>
+          <button type="button" class="course-back">← All courses</button>
           <ol>
             <li>
               <details class="unit">
@@ -484,6 +522,7 @@
 
         <details class="course">
           <summary><span class="course-name">Year 4</span><span class="course-count">8 chapters</span></summary>
+          <button type="button" class="course-back">← All courses</button>
           <ol>
             <li>Sets</li>
             <li>Probability of Combined Events</li>
@@ -498,6 +537,7 @@
 
         <details class="course">
           <summary><span class="course-name">Year 5 · Additional Mathematics</span><span class="course-count">16 chapters</span></summary>
+          <button type="button" class="course-back">← All courses</button>
           <ol>
             <li>Simultaneous Equations, Polynomials and Partial Fractions</li>
             <li>Quadratic Equations, Inequalities and Modulus Functions</li>
@@ -632,6 +672,31 @@
       renderizarEjercicios();
       enunciadoInput.focus();
     }
+
+    const cursos = document.querySelectorAll(".course");
+
+    function cerrarCurso(curso) {
+      curso.open = false;
+      document.body.classList.remove("course-open");
+      curso.querySelector(":scope > summary").focus();
+    }
+
+    cursos.forEach((curso) => {
+      curso.addEventListener("toggle", () => {
+        document.body.classList.toggle("course-open", curso.open);
+      });
+
+      curso.querySelector(".course-back").addEventListener("click", () => {
+        cerrarCurso(curso);
+      });
+    });
+
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape") {
+        const cursoAbierto = document.querySelector(".course[open]");
+        if (cursoAbierto) cerrarCurso(cursoAbierto);
+      }
+    });
 
     agregarButton.addEventListener("click", agregarEjercicio);
     renderizarEjercicios();
