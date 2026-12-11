@@ -155,6 +155,48 @@
       text-align: center;
     }
 
+    .course-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .course {
+      overflow: hidden;
+      border: 1px solid #d7dde1;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .course summary {
+      padding: 14px 16px;
+      color: var(--color-secundario);
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .course summary:hover {
+      background: #fff5f5;
+    }
+
+    .course[open] summary {
+      border-bottom: 1px solid #d7dde1;
+    }
+
+    .course-count {
+      float: right;
+      color: #66737d;
+      font: 0.9rem Arial, sans-serif;
+    }
+
+    .course ol {
+      margin: 0;
+      padding: 12px 24px 12px 52px;
+    }
+
+    .course li {
+      padding: 4px 0;
+    }
+
     @media (max-width: 520px) {
       main {
         width: min(100% - 20px, 760px);
@@ -178,6 +220,110 @@
   </header>
 
   <main>
+    <section class="card" aria-labelledby="titulo-cursos">
+      <h2 id="titulo-cursos">Mathematics Courses</h2>
+      <p>Explore the chapters for each year. Select a course to see its full curriculum.</p>
+
+      <div class="course-list">
+        <details class="course">
+          <summary>Year 1 <span class="course-count">15 chapters</span></summary>
+          <ol>
+            <li>Primes, Highest Common Factor and Lowest Common Multiple</li>
+            <li>Integers, Rational Numbers and Real Numbers</li>
+            <li>Approximation and Estimation</li>
+            <li>Basic Algebra and Algebraic Manipulation</li>
+            <li>Linear Equations and Simple Inequalities</li>
+            <li>Functions and Linear Graphs</li>
+            <li>Number Patterns</li>
+            <li>Percentage</li>
+            <li>Ratio, Rate and Speed</li>
+            <li>Basic Geometry</li>
+            <li>Triangles, Quadrilaterals and Polygons</li>
+            <li>Geometrical Constructions</li>
+            <li>Perimeter and Area of Plane Figures</li>
+            <li>Volume and Surface Area of Prisms and Cylinders</li>
+            <li>Statistical Data Handling</li>
+          </ol>
+        </details>
+
+        <details class="course">
+          <summary>Year 2 <span class="course-count">17 chapters</span></summary>
+          <ol>
+            <li>Direct and Inverse Proportions</li>
+            <li>Linear Graphs and Simultaneous Linear Equations</li>
+            <li>Expansion and Factorisation of Quadratic Expressions</li>
+            <li>Further Expansion and Factorisation of Algebraic Expressions</li>
+            <li>Quadratic Equations and Graphs</li>
+            <li>Algebraic Fractions and Formulae</li>
+            <li>Relations and Functions</li>
+            <li>Congruence and Similarity</li>
+            <li>Geometrical Transformation</li>
+            <li>Pythagoras’ Theorem</li>
+            <li>Trigonometric Ratios</li>
+            <li>Volume and Surface Area of Pyramids, Cones and Spheres</li>
+            <li>Symmetry</li>
+            <li>Sets</li>
+            <li>Probability of Single Events</li>
+            <li>Statistical Diagrams</li>
+            <li>Averages of Statistical Data</li>
+          </ol>
+        </details>
+
+        <details class="course">
+          <summary>Year 3 <span class="course-count">11 chapters</span></summary>
+          <ol>
+            <li>Quadratic Equations and Functions</li>
+            <li>Linear Inequalities</li>
+            <li>Indices and Standard Form</li>
+            <li>Coordinate Geometry</li>
+            <li>Graphs of Functions and Graphical Solution</li>
+            <li>Further Trigonometry</li>
+            <li>Applications of Trigonometry</li>
+            <li>Arc Length, Sector Area and Radian Measure</li>
+            <li>Congruence and Similarity Tests</li>
+            <li>Area and Volume of Similar Figures and Solids</li>
+            <li>Geometrical Properties of Circles</li>
+          </ol>
+        </details>
+
+        <details class="course">
+          <summary>Year 4 <span class="course-count">8 chapters</span></summary>
+          <ol>
+            <li>Sets</li>
+            <li>Probability of Combined Events</li>
+            <li>Statistical Data Analysis</li>
+            <li>Matrices</li>
+            <li>Vectors</li>
+            <li>Revision: Numbers and Algebra</li>
+            <li>Revision: Geometry and Measurement</li>
+            <li>Revision: Probability and Statistics</li>
+          </ol>
+        </details>
+
+        <details class="course">
+          <summary>Year 5 · Additional Mathematics <span class="course-count">16 chapters</span></summary>
+          <ol>
+            <li>Simultaneous Equations, Polynomials and Partial Fractions</li>
+            <li>Quadratic Equations, Inequalities and Modulus Functions</li>
+            <li>Binomial Theorem</li>
+            <li>Indices, Surds and Logarithms</li>
+            <li>Coordinate Geometry</li>
+            <li>Further Coordinate Geometry</li>
+            <li>Linear Law</li>
+            <li>Trigonometric Functions and Equations</li>
+            <li>Trigonometric Identities and Formulae</li>
+            <li>Proofs in Plane Geometry</li>
+            <li>Differentiation and Its Applications</li>
+            <li>Further Applications of Differentiation</li>
+            <li>Differentiation of Trigonometric, Logarithmic and Exponential Functions and Their Applications</li>
+            <li>Integration</li>
+            <li>Applications of Integration</li>
+            <li>Kinematics</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
     <section class="card" aria-labelledby="titulo-agregar">
       <h2 id="titulo-agregar">Crear un ejercicio</h2>
 
