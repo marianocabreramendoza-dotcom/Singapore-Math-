@@ -157,10 +157,14 @@
 
     .course-list {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
     }
 
     .course {
+      display: flex;
+      flex-direction: column;
+      aspect-ratio: 1;
       overflow: hidden;
       border: 1px solid #d7dde1;
       border-radius: 8px;
@@ -168,10 +172,27 @@
     }
 
     .course summary {
-      padding: 14px 16px;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
       color: var(--color-secundario);
       font-weight: bold;
+      text-align: center;
       cursor: pointer;
+      list-style: none;
+    }
+
+    .course summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .course summary::after {
+      content: "+";
+      font-size: 1.4rem;
     }
 
     .course summary:hover {
@@ -179,16 +200,26 @@
     }
 
     .course[open] summary {
+      flex: 0 0 auto;
+      flex-direction: row;
+      justify-content: space-between;
       border-bottom: 1px solid #d7dde1;
+      text-align: left;
+    }
+
+    .course[open] summary::after {
+      content: "−";
     }
 
     .course-count {
-      float: right;
       color: #66737d;
       font: 0.9rem Arial, sans-serif;
     }
 
     .course ol {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
       margin: 0;
       padding: 12px 24px 12px 52px;
     }
@@ -210,6 +241,18 @@
       .acciones {
         grid-template-columns: 1fr;
       }
+
+      .course-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .course summary {
+        padding: 10px 6px;
+      }
+
+      .course-count {
+        font-size: 0.72rem;
+      }
     }
   </style>
 </head>
@@ -226,7 +269,7 @@
 
       <div class="course-list">
         <details class="course">
-          <summary>Year 1 <span class="course-count">15 chapters</span></summary>
+          <summary><span class="course-name">Year 1</span><span class="course-count">15 chapters</span></summary>
           <ol>
             <li>Primes, Highest Common Factor and Lowest Common Multiple</li>
             <li>Integers, Rational Numbers and Real Numbers</li>
@@ -247,7 +290,7 @@
         </details>
 
         <details class="course">
-          <summary>Year 2 <span class="course-count">17 chapters</span></summary>
+          <summary><span class="course-name">Year 2</span><span class="course-count">17 chapters</span></summary>
           <ol>
             <li>Direct and Inverse Proportions</li>
             <li>Linear Graphs and Simultaneous Linear Equations</li>
@@ -270,7 +313,7 @@
         </details>
 
         <details class="course">
-          <summary>Year 3 <span class="course-count">11 chapters</span></summary>
+          <summary><span class="course-name">Year 3</span><span class="course-count">11 chapters</span></summary>
           <ol>
             <li>Quadratic Equations and Functions</li>
             <li>Linear Inequalities</li>
@@ -287,7 +330,7 @@
         </details>
 
         <details class="course">
-          <summary>Year 4 <span class="course-count">8 chapters</span></summary>
+          <summary><span class="course-name">Year 4</span><span class="course-count">8 chapters</span></summary>
           <ol>
             <li>Sets</li>
             <li>Probability of Combined Events</li>
@@ -301,7 +344,7 @@
         </details>
 
         <details class="course">
-          <summary>Year 5 · Additional Mathematics <span class="course-count">16 chapters</span></summary>
+          <summary><span class="course-name">Year 5 · Additional Mathematics</span><span class="course-count">16 chapters</span></summary>
           <ol>
             <li>Simultaneous Equations, Polynomials and Partial Fractions</li>
             <li>Quadratic Equations, Inequalities and Modulus Functions</li>
