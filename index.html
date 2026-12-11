@@ -3,119 +3,1151 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Generador y Práctica de Ejercicios</title>
+  <meta name="description" content="Practica ejercicios de matematicas y crea tus propias preguntas.">
+  <title>Practica de Matematicas</title>
   <style>
-    /* CÓDIGO CSS: Diseño visual de la página */
-    body {
-      font-family: Georgia, serif;
-      background-color: #f9f9f9;
-      color: #111;
-      max-width: 700px;
-      margin: 40px auto;
-      padding: 20px;
-      line-height: 1.6;
+    :root {
+      --color-principal: #d32f2f;
+      --color-secundario: #b71c1c;
+      --color-claro: #ffcdd2;
+      --paper: #fffdf8;
+      --green: #287a53;
+      --red: #ad3d3d;
+      --ink: #263440;
     }
-    h1, h2 {
-      border-bottom: 1px solid #333;
-      padding-bottom: 6px;
-    }
-    .caja {
-      background: #fff;
-      border: 1px solid #ccc;
-      padding: 20px;
-      margin-bottom: 25px;
-    }
-    input, button {
-      font-family: inherit;
-      font-size: 1rem;
-      padding: 8px 12px;
-      margin-top: 8px;
-      width: 100%;
+
+    * {
       box-sizing: border-box;
     }
-    button {
-      background-color: #111;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      margin-top: 12px;
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--color-claro);
+      color: var(--ink);
+      line-height: 1.5;
     }
-    button:hover {
-      background-color: #333;
+
+    header {
+      background: var(--color-principal);
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom: 5px solid var(--color-secundario);
     }
-    .ejercicio {
-      border-top: 1px solid #eee;
-      padding-top: 15px;
-      margin-top: 15px;
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.25rem);
     }
-    .resultado {
+
+    header p {
+      margin: 8px 0 0;
+      font-family: Arial, sans-serif;
+      color: #dbe9f2;
+    }
+
+    main {
+      width: min(760px, calc(100% - 32px));
+      margin: 32px auto 48px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid #d7dde1;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 18px rgba(24, 50, 74, 0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--color-secundario);
+    }
+
+    a {
+      color: var(--color-secundario);
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
       font-weight: bold;
+    }
+
+    input {
+      width: 100%;
       margin-top: 6px;
+      padding: 12px;
+      border: 1px solid #abb6bd;
+      border-radius: 6px;
+      font: 1rem Georgia, "Times New Roman", serif;
+    }
+
+    input:focus {
+      outline: 3px solid rgba(211, 47, 47, 0.18);
+      border-color: var(--color-principal);
+    }
+
+    button, .btn {
+      border: 0;
+      border-radius: 6px;
+      padding: 11px 16px;
+      background: var(--color-principal);
+      color: white;
+      font: bold 1rem Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    button:hover, .btn:hover {
+      background: var(--color-secundario);
+    }
+
+    #agregar {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .ejercicio {
+      border-top: 1px solid #dde3e6;
+      padding: 20px 0 4px;
+      margin-top: 18px;
+    }
+
+    .ejercicio:first-child {
+      border-top: 0;
+      margin-top: 0;
+    }
+
+    .ejercicio p {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .acciones {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .acciones input {
+      margin: 0;
+    }
+
+    .resultado {
+      min-height: 24px;
+      margin: 10px 0 0;
+      font-weight: bold;
+    }
+
+    .correcto {
+      color: var(--green);
+    }
+
+    .incorrecto {
+      color: var(--red);
+    }
+
+    .sin-ejercicios {
+      color: #66737d;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      main {
+        width: min(100% - 20px, 760px);
+        margin-top: 20px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .acciones {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
+  <header>
+    <h1>Singapore Math</h1>
+    <p>Entiende los problemas, practica y aprende paso a paso</p>
+  </header>
 
-  <!-- CÓDIGO HTML: Estructura y contenido -->
-  <h1>Creador de Ejercicios</h1>
+  <main>
+    <section class="card" aria-labelledby="titulo-agregar">
+      <h2 id="titulo-agregar">Crear un ejercicio</h2>
 
-  <div class="caja">
-    <h2>1. Agregar un nuevo ejercicio</h2>
-    <label>Enunciado o pregunta:</label>
-    <input type="text" id="enunciado" placeholder="Ej: Resuelve: 3x + 5 = 20">
-    
-    <label>Respuesta correcta:</label>
-    <input type="text" id="respuestaCorrecta" placeholder="Ej: 5">
-    
-    <button onclick="agregarEjercicio()">Agregar ejercicio a la lista</button>
-  </div>
+      <label for="enunciado">Enunciado o pregunta</label>
+      <input type="text" id="enunciado" placeholder="Ejemplo: Resuelve 3x + 5 = 20">
 
-  <div class="caja">
-    <h2>2. Lista de ejercicios</h2>
-    <div id="listaEjercicios"></div>
-  </div>
+      <label for="respuestaCorrecta">Respuesta correcta</label>
+      <input type="text" id="respuestaCorrecta" placeholder="Ejemplo: 5">
+
+      <button type="button" id="agregar">Agregar ejercicio</button>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Lista de ejercicios</h2>
+      <div id="listaEjercicios"></div>
+    </section>
+  </main>
 
   <script>
-    // CÓDIGO JAVASCRIPT: Lógica interactiva
-    function agregarEjercicio() {
-      const enunciado = document.getElementById("enunciado").value.trim();
-      const correcta = document.getElementById("respuestaCorrecta").value.trim();
+    const enunciadoInput = document.getElementById("enunciado");
+    const respuestaInput = document.getElementById("respuestaCorrecta");
+    const agregarButton = document.getElementById("agregar");
+    const listaEjercicios = document.getElementById("listaEjercicios");
 
-      if (!enunciado || !correcta) {
-        alert("Por favor completa tanto el enunciado como la respuesta.");
+    const ejercicios = [
+      { enunciado: "Si Ana tiene 12 lapices y presta 5, ¿cuantos le quedan?", respuesta: "7" },
+      { enunciado: "Resuelve: 3 + 4 × 2", respuesta: "11" }
+    ];
+
+    function renderizarEjercicios() {
+      listaEjercicios.replaceChildren();
+
+      if (ejercicios.length === 0) {
+        const vacio = document.createElement("p");
+        vacio.className = "sin-ejercicios";
+        vacio.textContent = "Todavia no hay ejercicios.";
+        listaEjercicios.appendChild(vacio);
         return;
       }
 
-      const contenedor = document.getElementById("listaEjercicios");
-      const bloque = document.createElement("div");
-      bloque.className = "ejercicio";
+      ejercicios.forEach((ejercicio, indice) => {
+        const bloque = document.createElement("article");
+        bloque.className = "ejercicio";
 
-      bloque.innerHTML = `
-        <p><strong>Ejercicio:</strong> ${enunciado}</p>
-        <input type="text" placeholder="Escribe tu respuesta aquí...">
-        <button onclick="verificar(this, '${correcta.replace(/'/g, "\\'")}')">Comprobar</button>
-        <div class="resultado"></div>
-      `;
+        const pregunta = document.createElement("p");
+        pregunta.textContent = ejercicio.enunciado;
 
-      contenedor.appendChild(bloque);
+        const acciones = document.createElement("div");
+        acciones.className = "acciones";
 
-      // Limpiar campos
-      document.getElementById("enunciado").value = "";
-      document.getElementById("respuestaCorrecta").value = "";
+        const respuestaUsuario = document.createElement("input");
+        respuestaUsuario.type = "text";
+        respuestaUsuario.placeholder = "Escribe tu respuesta...";
+        respuestaUsuario.setAttribute("aria-label", `Respuesta del ejercicio ${indice + 1}`);
+
+        const comprobar = document.createElement("button");
+        comprobar.type = "button";
+        comprobar.textContent = "Comprobar";
+
+        const mensaje = document.createElement("div");
+        mensaje.className = "resultado";
+        mensaje.setAttribute("aria-live", "polite");
+
+        comprobar.addEventListener("click", () => {
+          const valor = respuestaUsuario.value.trim();
+          if (!valor) {
+            mensaje.textContent = "Escribe una respuesta primero.";
+            mensaje.className = "resultado incorrecto";
+            return;
+          }
+
+          if (normalizar(valor) === normalizar(ejercicio.respuesta)) {
+            mensaje.textContent = "Correcto.";
+            mensaje.className = "resultado correcto";
+          } else {
+            mensaje.textContent = "Incorrecto. Intenta nuevamente.";
+            mensaje.className = "resultado incorrecto";
+          }
+        });
+
+        respuestaUsuario.addEventListener("keydown", (evento) => {
+          if (evento.key === "Enter") {
+            comprobar.click();
+          }
+        });
+
+        acciones.append(respuestaUsuario, comprobar);
+        bloque.append(pregunta, acciones, mensaje);
+        listaEjercicios.appendChild(bloque);
+      });
     }
 
-    function verificar(boton, respuestaCorrecta) {
-      const bloque = boton.parentElement;
-      const respuestaUsuario = bloque.querySelector("input").value.trim();
-      const mensaje = bloque.querySelector(".resultado");
+    function normalizar(valor) {
+      return valor.trim().toLocaleLowerCase();
+    }
 
-      if (respuestaUsuario.toLowerCase() === respuestaCorrecta.toLowerCase()) {
-        mensaje.textContent = "Correcto.";
-      } else {
-        mensaje.textContent = "Incorrecto. Intenta nuevamente.";
+    function agregarEjercicio() {
+      const enunciado = enunciadoInput.value.trim();
+      const respuesta = respuestaInput.value.trim();
+
+      if (!enunciado || !respuesta) {
+        alert("Completa el enunciado y la respuesta correcta.");
+        enunciadoInput.focus();
+        return;
       }
-    }
-  </script>
 
+      ejercicios.push({ enunciado, respuesta });
+      enunciadoInput.value = "";
+      respuestaInput.value = "";
+      renderizarEjercicios();
+      enunciadoInput.focus();
+    }
+
+    agregarButton.addEventListener("click", agregarEjercicio);
+    renderizarEjercicios();
+  </script>
 </body>
 </html>
+
+
+(function () {
+  function norm(s) {
+    return String(s).toLowerCase().replace(/[−–—]/g, "-").replace(/\s+/g, "").replace(/\*/g, "");
+  }
+  function pretty(a) { return a.replace("-", "−"); }
+
+  function checkSet(section) {
+    var items = section.querySelectorAll("li.q");
+    var right = 0, answered = 0;
+    items.forEach(function (li) {
+      var input = li.querySelector("input");
+      var fb = li.querySelector(".fb");
+      var val = norm(input.value);
+      input.classList.remove("ok", "bad");
+      fb.className = "fb";
+      fb.textContent = "";
+      if (!val) return;
+      answered++;
+      if (val === norm(li.getAttribute("data-a"))) {
+        right++;
+        input.classList.add("ok");
+        fb.classList.add("ok");
+        fb.textContent = "Correcto";
+      } else {
+        input.classList.add("bad");
+        fb.classList.add("bad");
+        fb.textContent = "Revisá los signos y los coeficientes";
+      }
+    });
+    section.querySelector(".score").textContent =
+      answered ? right + " de " + items.length + " correctas" : "Escribí al menos una respuesta.";
+    if (answered && window.__track) {
+      var who = window.__track(section.getAttribute("data-set"), right, items.length);
+      if (who) section.querySelector(".score").textContent += " · guardado para " + who;
+    }
+  }
+
+  function reveal(section) {
+    section.querySelectorAll("li.q").forEach(function (li) {
+      var input = li.querySelector("input");
+      var fb = li.querySelector(".fb");
+      input.value = pretty(li.getAttribute("data-a"));
+      input.classList.remove("bad");
+      input.classList.add("ok");
+      fb.className = "fb ok";
+      fb.textContent = "Respuesta: " + pretty(li.getAttribute("data-a"));
+    });
+    section.querySelector(".score").textContent = "";
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    var section = btn.closest("section.practice");
+    if (btn.getAttribute("data-act") === "check") checkSet(section);
+    else reveal(section);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.matches(".q input")) {
+      checkSet(e.target.closest("section.practice"));
+    }
+  });
+})();
+
+/* Seguimiento de alumnos: nombres y notas guardados en localStorage del navegador. */
+(function () {
+  var KEY = "algebra-seguimiento-alumnos";
+  var TOTALS = { "1": 4, "2": 5, "3": 4 };
+  var SETS = ["1", "2", "3"];
+  var state = { students: [], active: "" };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && Array.isArray(o.students)) state = { students: o.students, active: o.active || "" };
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function find(id) {
+    for (var i = 0; i < state.students.length; i++) if (state.students[i].id === id) return state.students[i];
+    return null;
+  }
+  function el(id) { return document.getElementById(id); }
+  function say(msg) { el("trk-status").textContent = msg; }
+
+  function average(st) {
+    var r = 0, t = 0;
+    SETS.forEach(function (s) {
+      var sc = st.scores[s];
+      if (sc && typeof sc.r === "number") { r += sc.r; t += TOTALS[s]; }
+    });
+    return t ? Math.round((r / t) * 100) : null;
+  }
+
+  function render() {
+    var sel = el("trk-active");
+    sel.textContent = "";
+    if (!state.students.length) {
+      var opt0 = document.createElement("option");
+      opt0.value = ""; opt0.textContent = "Agregá un alumno primero";
+      sel.appendChild(opt0);
+    }
+    state.students.forEach(function (st) {
+      var o = document.createElement("option");
+      o.value = st.id; o.textContent = st.name;
+      if (st.id === state.active) o.selected = true;
+      sel.appendChild(o);
+    });
+
+    var body = el("trk-body");
+    body.textContent = "";
+    if (!state.students.length) {
+      var tr0 = document.createElement("tr");
+      var td0 = document.createElement("td");
+      td0.colSpan = 6; td0.className = "trk-empty";
+      td0.textContent = "Todavía no hay alumnos. Escribí un nombre arriba y tocá Agregar.";
+      tr0.appendChild(td0); body.appendChild(tr0);
+      return;
+    }
+    state.students.forEach(function (st) {
+      var tr = document.createElement("tr");
+      if (st.id === state.active) tr.className = "active";
+      var tdN = document.createElement("td");
+      tdN.className = "name"; tdN.textContent = st.name;
+      tr.appendChild(tdN);
+
+      SETS.forEach(function (s) {
+        var td = document.createElement("td");
+        var inp = document.createElement("input");
+        inp.type = "number"; inp.min = "0"; inp.max = String(TOTALS[s]); inp.step = "1";
+        inp.setAttribute("aria-label", st.name + ", práctica " + s);
+        var sc = st.scores[s];
+        inp.value = sc && typeof sc.r === "number" ? sc.r : "";
+        inp.addEventListener("change", function () {
+          if (inp.value === "") { delete st.scores[s]; }
+          else {
+            var v = Math.max(0, Math.min(TOTALS[s], Math.round(Number(inp.value) || 0)));
+            st.scores[s] = { r: v, t: TOTALS[s] };
+          }
+          save(); render();
+        });
+        td.appendChild(inp);
+        var tot = document.createElement("span");
+        tot.className = "tot"; tot.textContent = " /" + TOTALS[s];
+        td.appendChild(tot);
+        tr.appendChild(td);
+      });
+
+      var tdA = document.createElement("td");
+      var avg = average(st);
+      var box = document.createElement("div");
+      box.className = "trk-avg";
+      var txt = document.createElement("span");
+      txt.textContent = avg === null ? "—" : avg + "%";
+      box.appendChild(txt);
+      var bar = document.createElement("div");
+      bar.className = "trk-bar" + (avg !== null && avg < 60 ? " low" : "");
+      var fill = document.createElement("span");
+      fill.style.width = (avg || 0) + "%";
+      bar.appendChild(fill); box.appendChild(bar);
+      tdA.appendChild(box); tr.appendChild(tdA);
+
+      var tdD = document.createElement("td");
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "ghost small";
+      del.textContent = "Quitar";
+      del.setAttribute("aria-label", "Quitar a " + st.name);
+      del.addEventListener("click", function () {
+        state.students = state.students.filter(function (x) { return x.id !== st.id; });
+        if (state.active === st.id) state.active = state.students.length ? state.students[0].id : "";
+        save(); render(); say(st.name + " se quitó de la lista.");
+      });
+      tdD.appendChild(del); tr.appendChild(tdD);
+      body.appendChild(tr);
+    });
+  }
+
+  function csvCell(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }
+  function buildCsv() {
+    var rows = [["Alumno", "Práctica 1", "Práctica 2", "Práctica 3", "Promedio"].map(csvCell).join(",")];
+    state.students.forEach(function (st) {
+      var cells = [st.name];
+      SETS.forEach(function (s) {
+        var sc = st.scores[s];
+        cells.push(sc && typeof sc.r === "number" ? sc.r + "/" + TOTALS[s] : "");
+      });
+      var avg = average(st);
+      cells.push(avg === null ? "" : avg + "%");
+      rows.push(cells.map(csvCell).join(","));
+    });
+    return rows.join("\r\n");
+  }
+
+  function openPanel() {
+    el("trk-panel").hidden = false;
+    el("trk-open").setAttribute("aria-expanded", "true");
+    el("trk-name").focus();
+  }
+  function closePanel() {
+    el("trk-panel").hidden = true;
+    el("trk-open").setAttribute("aria-expanded", "false");
+    el("trk-open").focus();
+  }
+
+  el("trk-open").addEventListener("click", function () {
+    if (el("trk-panel").hidden) openPanel(); else closePanel();
+  });
+  el("trk-close").addEventListener("click", closePanel);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !el("trk-panel").hidden) closePanel();
+  });
+
+  el("trk-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = el("trk-name").value.replace(/\s+/g, " ").trim();
+    if (!name) { say("Escribí un nombre."); return; }
+    var dup = state.students.some(function (x) { return x.name.toLowerCase() === name.toLowerCase(); });
+    if (dup) { say("Ya existe un alumno con ese nombre."); return; }
+    var id = "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    state.students.push({ id: id, name: name, scores: {} });
+    state.active = id;
+    el("trk-name").value = "";
+    save(); render(); say(name + " se agregó y quedó como alumno activo.");
+  });
+
+  el("trk-active").addEventListener("change", function () {
+    state.active = el("trk-active").value;
+    save(); render();
+  });
+
+  el("trk-copy").addEventListener("click", function () {
+    var csv = buildCsv();
+    var ta = el("trk-csv");
+    function fallback() {
+      ta.value = csv; ta.hidden = false; ta.focus(); ta.select();
+      say("Seleccioné los datos: copialos con Ctrl+C.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(csv).then(function () { ta.hidden = true; say("CSV copiado."); }, fallback);
+    } else { fallback(); }
+  });
+
+  el("trk-download").addEventListener("click", function () {
+    var csv = "﻿" + buildCsv();
+    try {
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "seguimiento-alumnos.csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      say("Descarga iniciada. Si no pasa nada, usá Copiar CSV.");
+    } catch (e) { say("No se pudo descargar. Usá Copiar CSV."); }
+  });
+
+  var clearTimer = null;
+  el("trk-clear").addEventListener("click", function () {
+    var b = el("trk-clear");
+    if (b.getAttribute("data-armed") === "1") {
+      clearTimeout(clearTimer);
+      state = { students: [], active: "" };
+      save(); render();
+      b.textContent = "Borrar todo"; b.removeAttribute("data-armed");
+      say("Se borraron todos los alumnos.");
+    } else {
+      b.setAttribute("data-armed", "1"); b.textContent = "Tocá otra vez para confirmar";
+      clearTimer = setTimeout(function () { b.textContent = "Borrar todo"; b.removeAttribute("data-armed"); }, 4000);
+    }
+  });
+
+  /* Lo llama "Comprobar" en cada práctica. Devuelve el nombre del alumno activo, o "" si no hay. */
+  window.__track = function (set, right, total) {
+    var st = find(state.active);
+    if (!st) return "";
+    st.scores[set] = { r: right, t: total };
+    save(); render();
+    return st.name;
+  };
+
+  load();
+  if (!find(state.active) && state.students.length) state.active = state.students[0].id;
+  render();
+})();
+(function () {
+  function norm(s) {
+    return String(s).toLowerCase().replace(/[−–—]/g, "-").replace(/\s+/g, "").replace(/\*/g, "");
+  }
+  function pretty(a) { return a.replace("-", "−"); }
+
+  function checkSet(section) {
+    var items = section.querySelectorAll("li.q");
+    var right = 0, answered = 0;
+    items.forEach(function (li) {
+      var input = li.querySelector("input");
+      var fb = li.querySelector(".fb");
+      var val = norm(input.value);
+      input.classList.remove("ok", "bad");
+      fb.className = "fb";
+      fb.textContent = "";
+      if (!val) return;
+      answered++;
+      if (val === norm(li.getAttribute("data-a"))) {
+        right++;
+        input.classList.add("ok");
+        fb.classList.add("ok");
+        fb.textContent = "Correcto";
+      } else {
+        input.classList.add("bad");
+        fb.classList.add("bad");
+        fb.textContent = "Revisá los signos y los coeficientes";
+      }
+    });
+    section.querySelector(".score").textContent =
+      answered ? right + " de " + items.length + " correctas" : "Escribí al menos una respuesta.";
+    if (answered && window.__track) {
+      var who = window.__track(section.getAttribute("data-set"), right, items.length);
+      if (who) section.querySelector(".score").textContent += " · guardado para " + who;
+    }
+  }
+
+  function reveal(section) {
+    section.querySelectorAll("li.q").forEach(function (li) {
+      var input = li.querySelector("input");
+      var fb = li.querySelector(".fb");
+      input.value = pretty(li.getAttribute("data-a"));
+      input.classList.remove("bad");
+      input.classList.add("ok");
+      fb.className = "fb ok";
+      fb.textContent = "Respuesta: " + pretty(li.getAttribute("data-a"));
+    });
+    section.querySelector(".score").textContent = "";
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    var section = btn.closest("section.practice");
+    if (btn.getAttribute("data-act") === "check") checkSet(section);
+    else reveal(section);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.matches(".q input")) {
+      checkSet(e.target.closest("section.practice"));
+    }
+  });
+})();
+
+/* Seguimiento de alumnos: nombres y notas guardados en localStorage del navegador. */
+(function () {
+  var KEY = "algebra-seguimiento-alumnos";
+  var TOTALS = { "1": 4, "2": 5, "3": 4 };
+  var SETS = ["1", "2", "3"];
+  var state = { students: [], active: "" };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && Array.isArray(o.students)) state = { students: o.students, active: o.active || "" };
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function find(id) {
+    for (var i = 0; i < state.students.length; i++) if (state.students[i].id === id) return state.students[i];
+    return null;
+  }
+  function el(id) { return document.getElementById(id); }
+  function say(msg) { el("trk-status").textContent = msg; }
+
+  function average(st) {
+    var r = 0, t = 0;
+    SETS.forEach(function (s) {
+      var sc = st.scores[s];
+      if (sc && typeof sc.r === "number") { r += sc.r; t += TOTALS[s]; }
+    });
+    return t ? Math.round((r / t) * 100) : null;
+  }
+
+  function render() {
+    var sel = el("trk-active");
+    sel.textContent = "";
+    if (!state.students.length) {
+      var opt0 = document.createElement("option");
+      opt0.value = ""; opt0.textContent = "Agregá un alumno primero";
+      sel.appendChild(opt0);
+    }
+    state.students.forEach(function (st) {
+      var o = document.createElement("option");
+      o.value = st.id; o.textContent = st.name;
+      if (st.id === state.active) o.selected = true;
+      sel.appendChild(o);
+    });
+
+    var body = el("trk-body");
+    body.textContent = "";
+    if (!state.students.length) {
+      var tr0 = document.createElement("tr");
+      var td0 = document.createElement("td");
+      td0.colSpan = 6; td0.className = "trk-empty";
+      td0.textContent = "Todavía no hay alumnos. Escribí un nombre arriba y tocá Agregar.";
+      tr0.appendChild(td0); body.appendChild(tr0);
+      return;
+    }
+    state.students.forEach(function (st) {
+      var tr = document.createElement("tr");
+      if (st.id === state.active) tr.className = "active";
+      var tdN = document.createElement("td");
+      tdN.className = "name"; tdN.textContent = st.name;
+      tr.appendChild(tdN);
+
+      SETS.forEach(function (s) {
+        var td = document.createElement("td");
+        var inp = document.createElement("input");
+        inp.type = "number"; inp.min = "0"; inp.max = String(TOTALS[s]); inp.step = "1";
+        inp.setAttribute("aria-label", st.name + ", práctica " + s);
+        var sc = st.scores[s];
+        inp.value = sc && typeof sc.r === "number" ? sc.r : "";
+        inp.addEventListener("change", function () {
+          if (inp.value === "") { delete st.scores[s]; }
+          else {
+            var v = Math.max(0, Math.min(TOTALS[s], Math.round(Number(inp.value) || 0)));
+            st.scores[s] = { r: v, t: TOTALS[s] };
+          }
+          save(); render();
+        });
+        td.appendChild(inp);
+        var tot = document.createElement("span");
+        tot.className = "tot"; tot.textContent = " /" + TOTALS[s];
+        td.appendChild(tot);
+        tr.appendChild(td);
+      });
+
+      var tdA = document.createElement("td");
+      var avg = average(st);
+      var box = document.createElement("div");
+      box.className = "trk-avg";
+      var txt = document.createElement("span");
+      txt.textContent = avg === null ? "—" : avg + "%";
+      box.appendChild(txt);
+      var bar = document.createElement("div");
+      bar.className = "trk-bar" + (avg !== null && avg < 60 ? " low" : "");
+      var fill = document.createElement("span");
+      fill.style.width = (avg || 0) + "%";
+      bar.appendChild(fill); box.appendChild(bar);
+      tdA.appendChild(box); tr.appendChild(tdA);
+
+      var tdD = document.createElement("td");
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "ghost small";
+      del.textContent = "Quitar";
+      del.setAttribute("aria-label", "Quitar a " + st.name);
+      del.addEventListener("click", function () {
+        state.students = state.students.filter(function (x) { return x.id !== st.id; });
+        if (state.active === st.id) state.active = state.students.length ? state.students[0].id : "";
+        save(); render(); say(st.name + " se quitó de la lista.");
+      });
+      tdD.appendChild(del); tr.appendChild(tdD);
+      body.appendChild(tr);
+    });
+  }
+
+  function csvCell(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }
+  function buildCsv() {
+    var rows = [["Alumno", "Práctica 1", "Práctica 2", "Práctica 3", "Promedio"].map(csvCell).join(",")];
+    state.students.forEach(function (st) {
+      var cells = [st.name];
+      SETS.forEach(function (s) {
+        var sc = st.scores[s];
+        cells.push(sc && typeof sc.r === "number" ? sc.r + "/" + TOTALS[s] : "");
+      });
+      var avg = average(st);
+      cells.push(avg === null ? "" : avg + "%");
+      rows.push(cells.map(csvCell).join(","));
+    });
+    return rows.join("\r\n");
+  }
+
+  function openPanel() {
+    el("trk-panel").hidden = false;
+    el("trk-open").setAttribute("aria-expanded", "true");
+    el("trk-name").focus();
+  }
+  function closePanel() {
+    el("trk-panel").hidden = true;
+    el("trk-open").setAttribute("aria-expanded", "false");
+    el("trk-open").focus();
+  }
+
+  el("trk-open").addEventListener("click", function () {
+    if (el("trk-panel").hidden) openPanel(); else closePanel();
+  });
+  el("trk-close").addEventListener("click", closePanel);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !el("trk-panel").hidden) closePanel();
+  });
+
+  el("trk-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = el("trk-name").value.replace(/\s+/g, " ").trim();
+    if (!name) { say("Escribí un nombre."); return; }
+    var dup = state.students.some(function (x) { return x.name.toLowerCase() === name.toLowerCase(); });
+    if (dup) { say("Ya existe un alumno con ese nombre."); return; }
+    var id = "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    state.students.push({ id: id, name: name, scores: {} });
+    state.active = id;
+    el("trk-name").value = "";
+    save(); render(); say(name + " se agregó y quedó como alumno activo.");
+  });
+
+  el("trk-active").addEventListener("change", function () {
+    state.active = el("trk-active").value;
+    save(); render();
+  });
+
+  el("trk-copy").addEventListener("click", function () {
+    var csv = buildCsv();
+    var ta = el("trk-csv");
+    function fallback() {
+      ta.value = csv; ta.hidden = false; ta.focus(); ta.select();
+      say("Seleccioné los datos: copialos con Ctrl+C.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(csv).then(function () { ta.hidden = true; say("CSV copiado."); }, fallback);
+    } else { fallback(); }
+  });
+
+  el("trk-download").addEventListener("click", function () {
+    var csv = "﻿" + buildCsv();
+    try {
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "seguimiento-alumnos.csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      say("Descarga iniciada. Si no pasa nada, usá Copiar CSV.");
+    } catch (e) { say("No se pudo descargar. Usá Copiar CSV."); }
+  });
+
+  var clearTimer = null;
+  el("trk-clear").addEventListener("click", function () {
+    var b = el("trk-clear");
+    if (b.getAttribute("data-armed") === "1") {
+      clearTimeout(clearTimer);
+      state = { students: [], active: "" };
+      save(); render();
+      b.textContent = "Borrar todo"; b.removeAttribute("data-armed");
+      say("Se borraron todos los alumnos.");
+    } else {
+      b.setAttribute("data-armed", "1"); b.textContent = "Tocá otra vez para confirmar";
+      clearTimer = setTimeout(function () { b.textContent = "Borrar todo"; b.removeAttribute("data-armed"); }, 4000);
+    }
+  });
+
+  /* Lo llama "Comprobar" en cada práctica. Devuelve el nombre del alumno activo, o "" si no hay. */
+  window.__track = function (set, right, total) {
+    var st = find(state.active);
+    if (!st) return "";
+    st.scores[set] = { r: right, t: total };
+    save(); render();
+    return st.name;
+  };
+
+  load();
+  if (!find(state.active) && state.students.length) state.active = state.students[0].id;
+  render();
+})();
+
+(function () {
+  function norm(s) {
+    return String(s).toLowerCase().replace(/[−–—]/g, "-").replace(/\s+/g, "").replace(/\*/g, "");
+  }
+  function pretty(a) { return a.replace("-", "−"); }
+
+  function checkSet(section) {
+    var items = section.querySelectorAll("li.q");
+    var right = 0, answered = 0;
+    items.forEach(function (li) {
+      var input = li.querySelector("input");
+      var fb = li.querySelector(".fb");
+      var val = norm(input.value);
+      input.classList.remove("ok", "bad");
+      fb.className = "fb";
+      fb.textContent = "";
+      if (!val) return;
+      answered++;
+      if (val === norm(li.getAttribute("data-a"))) {
+        right++;
+        input.classList.add("ok");
+        fb.classList.add("ok");
+        fb.textContent = "Correcto";
+      } else {
+        input.classList.add("bad");
+        fb.classList.add("bad");
+        fb.textContent = "Revisá los signos y los coeficientes";
+      }
+    });
+    section.querySelector(".score").textContent =
+      answered ? right + " de " + items.length + " correctas" : "Escribí al menos una respuesta.";
+    if (answered && window.__track) {
+      var who = window.__track(section.getAttribute("data-set"), right, items.length);
+      if (who) section.querySelector(".score").textContent += " · guardado para " + who;
+    }
+  }
+
+  function reveal(section) {
+    section.querySelectorAll("li.q").forEach(function (li) {
+      var input = li.querySelector("input");
+      var fb = li.querySelector(".fb");
+      input.value = pretty(li.getAttribute("data-a"));
+      input.classList.remove("bad");
+      input.classList.add("ok");
+      fb.className = "fb ok";
+      fb.textContent = "Respuesta: " + pretty(li.getAttribute("data-a"));
+    });
+    section.querySelector(".score").textContent = "";
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    var section = btn.closest("section.practice");
+    if (btn.getAttribute("data-act") === "check") checkSet(section);
+    else reveal(section);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.matches(".q input")) {
+      checkSet(e.target.closest("section.practice"));
+    }
+  });
+})();
+
+/* Seguimiento de alumnos: nombres y notas guardados en localStorage del navegador. */
+(function () {
+  var KEY = "algebra-seguimiento-alumnos";
+  var TOTALS = { "1": 4, "2": 5, "3": 4 };
+  var SETS = ["1", "2", "3"];
+  var state = { students: [], active: "" };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && Array.isArray(o.students)) state = { students: o.students, active: o.active || "" };
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function find(id) {
+    for (var i = 0; i < state.students.length; i++) if (state.students[i].id === id) return state.students[i];
+    return null;
+  }
+  function el(id) { return document.getElementById(id); }
+  function say(msg) { el("trk-status").textContent = msg; }
+
+  function average(st) {
+    var r = 0, t = 0;
+    SETS.forEach(function (s) {
+      var sc = st.scores[s];
+      if (sc && typeof sc.r === "number") { r += sc.r; t += TOTALS[s]; }
+    });
+    return t ? Math.round((r / t) * 100) : null;
+  }
+
+  function render() {
+    var sel = el("trk-active");
+    sel.textContent = "";
+    if (!state.students.length) {
+      var opt0 = document.createElement("option");
+      opt0.value = ""; opt0.textContent = "Agregá un alumno primero";
+      sel.appendChild(opt0);
+    }
+    state.students.forEach(function (st) {
+      var o = document.createElement("option");
+      o.value = st.id; o.textContent = st.name;
+      if (st.id === state.active) o.selected = true;
+      sel.appendChild(o);
+    });
+
+    var body = el("trk-body");
+    body.textContent = "";
+    if (!state.students.length) {
+      var tr0 = document.createElement("tr");
+      var td0 = document.createElement("td");
+      td0.colSpan = 6; td0.className = "trk-empty";
+      td0.textContent = "Todavía no hay alumnos. Escribí un nombre arriba y tocá Agregar.";
+      tr0.appendChild(td0); body.appendChild(tr0);
+      return;
+    }
+    state.students.forEach(function (st) {
+      var tr = document.createElement("tr");
+      if (st.id === state.active) tr.className = "active";
+      var tdN = document.createElement("td");
+      tdN.className = "name"; tdN.textContent = st.name;
+      tr.appendChild(tdN);
+
+      SETS.forEach(function (s) {
+        var td = document.createElement("td");
+        var inp = document.createElement("input");
+        inp.type = "number"; inp.min = "0"; inp.max = String(TOTALS[s]); inp.step = "1";
+        inp.setAttribute("aria-label", st.name + ", práctica " + s);
+        var sc = st.scores[s];
+        inp.value = sc && typeof sc.r === "number" ? sc.r : "";
+        inp.addEventListener("change", function () {
+          if (inp.value === "") { delete st.scores[s]; }
+          else {
+            var v = Math.max(0, Math.min(TOTALS[s], Math.round(Number(inp.value) || 0)));
+            st.scores[s] = { r: v, t: TOTALS[s] };
+          }
+          save(); render();
+        });
+        td.appendChild(inp);
+        var tot = document.createElement("span");
+        tot.className = "tot"; tot.textContent = " /" + TOTALS[s];
+        td.appendChild(tot);
+        tr.appendChild(td);
+      });
+
+      var tdA = document.createElement("td");
+      var avg = average(st);
+      var box = document.createElement("div");
+      box.className = "trk-avg";
+      var txt = document.createElement("span");
+      txt.textContent = avg === null ? "—" : avg + "%";
+      box.appendChild(txt);
+      var bar = document.createElement("div");
+      bar.className = "trk-bar" + (avg !== null && avg < 60 ? " low" : "");
+      var fill = document.createElement("span");
+      fill.style.width = (avg || 0) + "%";
+      bar.appendChild(fill); box.appendChild(bar);
+      tdA.appendChild(box); tr.appendChild(tdA);
+
+      var tdD = document.createElement("td");
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "ghost small";
+      del.textContent = "Quitar";
+      del.setAttribute("aria-label", "Quitar a " + st.name);
+      del.addEventListener("click", function () {
+        state.students = state.students.filter(function (x) { return x.id !== st.id; });
+        if (state.active === st.id) state.active = state.students.length ? state.students[0].id : "";
+        save(); render(); say(st.name + " se quitó de la lista.");
+      });
+      tdD.appendChild(del); tr.appendChild(tdD);
+      body.appendChild(tr);
+    });
+  }
+
+  function csvCell(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }
+  function buildCsv() {
+    var rows = [["Alumno", "Práctica 1", "Práctica 2", "Práctica 3", "Promedio"].map(csvCell).join(",")];
+    state.students.forEach(function (st) {
+      var cells = [st.name];
+      SETS.forEach(function (s) {
+        var sc = st.scores[s];
+        cells.push(sc && typeof sc.r === "number" ? sc.r + "/" + TOTALS[s] : "");
+      });
+      var avg = average(st);
+      cells.push(avg === null ? "" : avg + "%");
+      rows.push(cells.map(csvCell).join(","));
+    });
+    return rows.join("\r\n");
+  }
+
+  function openPanel() {
+    el("trk-panel").hidden = false;
+    el("trk-open").setAttribute("aria-expanded", "true");
+    el("trk-name").focus();
+  }
+  function closePanel() {
+    el("trk-panel").hidden = true;
+    el("trk-open").setAttribute("aria-expanded", "false");
+    el("trk-open").focus();
+  }
+
+  el("trk-open").addEventListener("click", function () {
+    if (el("trk-panel").hidden) openPanel(); else closePanel();
+  });
+  el("trk-close").addEventListener("click", closePanel);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !el("trk-panel").hidden) closePanel();
+  });
+
+  el("trk-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = el("trk-name").value.replace(/\s+/g, " ").trim();
+    if (!name) { say("Escribí un nombre."); return; }
+    var dup = state.students.some(function (x) { return x.name.toLowerCase() === name.toLowerCase(); });
+    if (dup) { say("Ya existe un alumno con ese nombre."); return; }
+    var id = "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    state.students.push({ id: id, name: name, scores: {} });
+    state.active = id;
+    el("trk-name").value = "";
+    save(); render(); say(name + " se agregó y quedó como alumno activo.");
+  });
+
+  el("trk-active").addEventListener("change", function () {
+    state.active = el("trk-active").value;
+    save(); render();
+  });
+
+  el("trk-copy").addEventListener("click", function () {
+    var csv = buildCsv();
+    var ta = el("trk-csv");
+    function fallback() {
+      ta.value = csv; ta.hidden = false; ta.focus(); ta.select();
+      say("Seleccioné los datos: copialos con Ctrl+C.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(csv).then(function () { ta.hidden = true; say("CSV copiado."); }, fallback);
+    } else { fallback(); }
+  });
+
+  el("trk-download").addEventListener("click", function () {
+    var csv = "﻿" + buildCsv();
+    try {
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "seguimiento-alumnos.csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      say("Descarga iniciada. Si no pasa nada, usá Copiar CSV.");
+    } catch (e) { say("No se pudo descargar. Usá Copiar CSV."); }
+  });
+
+  var clearTimer = null;
+  el("trk-clear").addEventListener("click", function () {
+    var b = el("trk-clear");
+    if (b.getAttribute("data-armed") === "1") {
+      clearTimeout(clearTimer);
+      state = { students: [], active: "" };
+      save(); render();
+      b.textContent = "Borrar todo"; b.removeAttribute("data-armed");
+      say("Se borraron todos los alumnos.");
+    } else {
+      b.setAttribute("data-armed", "1"); b.textContent = "Tocá otra vez para confirmar";
+      clearTimer = setTimeout(function () { b.textContent = "Borrar todo"; b.removeAttribute("data-armed"); }, 4000);
+    }
+  });
+
+  /* Lo llama "Comprobar" en cada práctica. Devuelve el nombre del alumno activo, o "" si no hay. */
+  window.__track = function (set, right, total) {
+    var st = find(state.active);
+    if (!st) return "";
+    st.scores[set] = { r: right, t: total };
+    save(); render();
+    return st.name;
+  };
+
+  load();
+  if (!find(state.active) && state.students.length) state.active = state.students[0].id;
+  render();
+})();
