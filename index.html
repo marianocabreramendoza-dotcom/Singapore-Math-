@@ -7,13 +7,13 @@
   <title>Practica de Matematicas</title>
   <style>
     :root {
-      --color-principal: #d32f2f;
-      --color-secundario: #b71c1c;
-      --color-claro: #ffcdd2;
-      --paper: #fffdf8;
-      --green: #287a53;
-      --red: #ad3d3d;
-      --ink: #263440;
+      --color-principal: #c9a227;
+      --color-secundario: #785e0e;
+      --color-claro: #e3f4fc;
+      --paper: #fffef8;
+      --green: #216a45;
+      --red: #8c2c24;
+      --ink: #183247;
     }
 
     * {
@@ -22,8 +22,9 @@
 
     body {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      background: var(--color-claro);
+      min-height: 100vh;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      background: linear-gradient(135deg, #e3f4fc, #bfe3f5);
       color: var(--ink);
       line-height: 1.5;
     }
@@ -33,35 +34,40 @@
     }
 
     header {
-      background: var(--color-principal);
-      color: white;
+      background: #bfe3f5;
+      color: var(--ink);
       padding: 28px 20px;
       text-align: center;
-      border-bottom: 5px solid var(--color-secundario);
+      border-bottom: 5px solid var(--color-principal);
     }
 
     header h1 {
       margin: 0;
+      color: var(--color-secundario);
       font-size: clamp(2rem, 6vw, 3.25rem);
     }
 
     header p {
       margin: 8px 0 0;
-      font-family: Arial, sans-serif;
-      color: #dbe9f2;
+      color: #24465b;
     }
 
     main {
       width: min(760px, calc(100% - 32px));
       margin: 32px auto 48px;
+      padding: 16px;
+      border: 2px solid var(--color-principal);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(24, 50, 74, 0.12);
     }
 
     .card {
       background: var(--paper);
-      border: 1px solid #d7dde1;
-      border-radius: 10px;
+      border: 1px solid var(--color-principal);
+      border-radius: 12px;
       padding: 24px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
       box-shadow: 0 5px 18px rgba(24, 50, 74, 0.08);
     }
 
@@ -84,13 +90,13 @@
       width: 100%;
       margin-top: 6px;
       padding: 12px;
-      border: 1px solid #abb6bd;
+      border: 1px solid var(--color-principal);
       border-radius: 6px;
-      font: 1rem Georgia, "Times New Roman", serif;
+      font: inherit;
     }
 
     input:focus {
-      outline: 3px solid rgba(211, 47, 47, 0.18);
+      outline: 3px solid rgba(201, 162, 39, 0.28);
       border-color: var(--color-principal);
     }
 
@@ -99,13 +105,14 @@
       border-radius: 6px;
       padding: 11px 16px;
       background: var(--color-principal);
-      color: white;
-      font: bold 1rem Arial, sans-serif;
+      color: #17364b;
+      font: inherit;
+      font-weight: bold;
       cursor: pointer;
     }
 
     button:hover, .btn:hover {
-      background: var(--color-secundario);
+      background: #e6cb61;
     }
 
     #agregar {
@@ -170,9 +177,11 @@
       flex-direction: column;
       aspect-ratio: 1;
       overflow: hidden;
-      border: 1px solid #d7dde1;
-      border-radius: 8px;
-      background: white;
+      border: 2px solid var(--color-principal);
+      border-radius: 12px;
+      background: var(--paper);
+      box-shadow: 0 4px 12px rgba(24, 50, 74, 0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .course > summary {
@@ -197,17 +206,18 @@
     .course > summary::after {
       content: "+";
       font-size: 1.4rem;
+      color: var(--color-principal);
     }
 
     .course > summary:hover {
-      background: #fff5f5;
+      background: var(--color-claro);
     }
 
     .course[open] > summary {
       flex: 0 0 auto;
       flex-direction: row;
       justify-content: space-between;
-      border-bottom: 1px solid #d7dde1;
+      border-bottom: 2px solid var(--color-principal);
       text-align: left;
     }
 
@@ -226,12 +236,19 @@
       border: 0;
       border-radius: 0;
       background: var(--paper);
+      box-shadow: none;
     }
 
     .course-back {
       display: none;
       align-self: flex-start;
       margin: 14px 20px 0;
+      background: var(--color-principal);
+      color: #17364b;
+    }
+
+    .course-back:hover {
+      background: #e6cb61;
     }
 
     .course[open] > .course-back {
@@ -239,41 +256,130 @@
     }
 
     .course-count {
-      color: #66737d;
-      font: 0.9rem Arial, sans-serif;
+      color: #34566a;
+      font-size: 0.9rem;
+      font-weight: normal;
     }
 
     .course ol {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
       flex: 1;
       min-height: 0;
       overflow-y: auto;
       margin: 0;
-      padding: 12px 24px 12px 52px;
+      padding: 24px;
+      list-style: none;
+    }
+
+    .course > ol > li {
+      padding: 16px 20px;
+      border: 1px solid #e4d59f;
+      border-left: 6px solid var(--color-principal);
+      border-radius: 12px;
+      background: var(--paper);
+      box-shadow: 0 4px 12px rgba(24, 50, 74, 0.09);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .course > ol > li:hover {
+      transform: translateY(-2px);
+      background: #edf8fd;
+      box-shadow: 0 8px 18px rgba(24, 50, 74, 0.15);
     }
 
     .course li {
-      padding: 4px 0;
+      list-style: none;
     }
 
     .unit > summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       padding: 4px 0;
-      color: var(--ink);
+      color: var(--color-secundario);
       font-weight: bold;
       cursor: pointer;
+      list-style: none;
+    }
+
+    .unit > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .unit > summary::before {
+      content: "+";
+      flex: 0 0 1em;
+      color: var(--color-secundario);
+      font-size: 1.2rem;
+      text-align: center;
+    }
+
+    .unit[open] > summary::before {
+      content: "−";
+    }
+
+    .unit > summary:hover {
+      color: var(--color-secundario);
     }
 
     .unit > ul {
-      margin: 4px 0 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 8px;
       padding-left: 20px;
+      list-style: none;
+      animation: expand-content 0.25s ease both;
     }
 
-    .unit > ul li {
-      padding: 2px 0;
+    .unit > ul > li {
+      position: relative;
+      padding: 8px 12px 8px 30px;
+      border-left: 3px solid #dfc86c;
+      border-radius: 6px;
+      background: #fffef9;
+      line-height: 1.7;
+    }
+
+    .unit > ul > li::before {
+      position: absolute;
+      left: 12px;
+      color: var(--color-principal);
+      content: "•";
     }
 
     .revision-exercise {
-      color: var(--color-secundario);
+      color: #6f5710;
       font-weight: bold;
+      background: linear-gradient(125deg, #fff8dc, #f3e5b3) !important;
+    }
+
+    .revision-exercise::before {
+      color: var(--color-secundario) !important;
+      content: "★" !important;
+    }
+
+    .course > ol > li.revision-exercise:hover {
+      background: linear-gradient(125deg, #fff4c2, #eddb91) !important;
+    }
+
+    .course[open] > ol,
+    .unit[open] > ul {
+      animation: expand-content 0.25s ease both;
+    }
+
+    @keyframes expand-content {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @media (max-width: 520px) {
@@ -310,8 +416,24 @@
         margin: 12px 16px 0;
       }
 
-      .lesson-answer-controls {
-        grid-template-columns: 1fr;
+      .course ol {
+        padding: 16px;
+        gap: 20px;
+      }
+
+      .course > ol > li {
+        padding: 14px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
