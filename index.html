@@ -420,6 +420,31 @@
       padding-left: 22px;
     }
 
+    .lesson-content ol {
+      list-style-type: decimal;
+      list-style-position: outside;
+    }
+
+    .lesson-content ol[type="a"] {
+      list-style-type: lower-alpha;
+    }
+
+    .lesson-content ol[type="i"] {
+      list-style-type: lower-roman;
+    }
+
+    .lesson-content ol > li {
+      list-style: decimal outside;
+    }
+
+    .lesson-content ol[type="a"] > li {
+      list-style: lower-alpha outside;
+    }
+
+    .lesson-content ol[type="i"] > li {
+      list-style: lower-roman outside;
+    }
+
     .lesson-content .solution {
       margin-top: 12px;
       padding: 12px;
